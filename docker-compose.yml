@@ -40,6 +40,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    # 日志轮转：默认 json-file 无上限，长期运行会吃满磁盘
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   # ---- knowlight API ----
   api:
@@ -96,6 +102,12 @@ services:
       - ./knowledge_bases/backup:/backup:ro
     stdin_open: true
     tty: true
+    # 日志轮转：每次查询都有 INFO 日志，不限制会无限膨胀
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
 
   # ---- Open WebUI（浏览器访问入口）----
   open-webui:
@@ -112,6 +124,12 @@ services:
       - webui_data:/app/backend/data
     ports:
       - "3000:8080"
+    # 日志轮转：同样防止无限膨胀
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   webui_data:
