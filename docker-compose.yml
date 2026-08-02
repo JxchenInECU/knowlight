@@ -1,0 +1,117 @@
+# =====================================================================
+# knowlight — Docker Compose 生产部署
+# ---------------------------------------------------------------------
+# 用法（从工程根执行）：
+#   首次部署:  docker compose up -d
+#   查询:      docker compose exec api python scripts/query_kb.py --kb autosar_r25_11 "..."
+#   构建:      docker compose exec api python scripts/build_kb.py --kb autosar_r25_11
+#   日志:      docker compose logs -f api
+#
+# 端口：
+#   8000 → API (OpenAI 兼容)
+#   3000 → Open WebUI (浏览器)
+#   5434 → PostgreSQL (宿主机调试用，避开系统 PG 的 5432)
+# =====================================================================
+
+# 构建镜像时的代理（按需在 .env 设 HTTP_PROXY/HTTPS_PROXY，留空则不走代理）
+# 仅 build args 阶段使用，容器运行时代理在下方 api.environment 里显式清空
+x-proxy-args: &proxy-args
+  HTTP_PROXY: ${HTTP_PROXY:-}
+  HTTPS_PROXY: ${HTTPS_PROXY:-}
+  NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1,.local}
+
+services:
+  # ---- PostgreSQL + pgvector ----
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: knowlight-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: graphrag
+      POSTGRES_PASSWORD: graphrag123
+      POSTGRES_DB: graphrag
+    ports:
+      - "5434:5432"
+    volumes:
+      # 绑定挂载到工程内，data 目录自包含（迁移工程即带走数据）
+      - ./knowledge_bases/.pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U graphrag"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---- knowlight API ----
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        <<: *proxy-args   # 复用
+    container_name: knowlight-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # PG 连接
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: graphrag
+      POSTGRES_PASSWORD: graphrag123
+      POSTGRES_DATABASE: graphrag
+      # LLM API（从 .env 读）
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      # 默认知识库（启动时预加载）
+      DEFAULT_KB: ${DEFAULT_KB:-autosar_r25_11}
+      # 各知识库 PDF 路径（容器内统一 /data/<kb_name>/，对应 config.json 的 doc_dir_env）
+      AUTOSAR_DOC_DIR: /data/autosar_r25_11
+      ISO26262_DOC_DIR: /data/iso26262
+      # 新知识库在此追加：MYDOMAIN_DOC_DIR: /data/mydomain
+      # 代理禁用
+      http_proxy: ""
+      https_proxy: ""
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      no_proxy: "*"
+      PYTHONIOENCODING: "utf-8"
+    command: ["python", "-m", "knowlight.api.server"]
+    ports:
+      - "8000:8000"
+    volumes:
+      # 源码（开发时改代码实时生效）
+      - ./knowlight:/app/knowlight
+      - ./scripts:/app/scripts
+      # PG schema 修复 SQL 等（entrypoint.sh dump 恢复后 -f 执行；改 SQL 后 restart 即生效）
+      - ./tools:/app/tools:ro
+      # 知识库数据与配置
+      - ./knowledge_bases:/app/knowledge_bases
+      # 嵌入模型（约 4.3GB，不打进镜像）
+      - ${MODELS_DIR:-./models}:/app/models:ro
+      # 所有知识库的资料（统一挂载到 /data，各库在子目录：<kb_name>/）
+      # 默认用工程内 datasets/ 目录；可在 .env 设 DATA_DIR 指向外部路径
+      - ${DATA_DIR:-./datasets}:/data:ro
+      # PG 数据备份（entrypoint.sh 首次启动时自动 pg_restore 到 postgres 容器）
+      - ./knowledge_bases/backup:/backup:ro
+    stdin_open: true
+    tty: true
+
+  # ---- Open WebUI（浏览器访问入口）----
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: knowlight-webui
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      OPENAI_API_BASE_URLS: "http://api:8000/v1"
+      OPENAI_API_KEYS: "not-needed"
+      WEBUI_AUTH: "true"
+    volumes:
+      - webui_data:/app/backend/data
+    ports:
+      - "3000:8080"
+
+volumes:
+  webui_data:

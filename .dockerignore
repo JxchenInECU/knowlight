@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# 数据与模型（体积大，通过 volume 挂载）
+models/
+knowledge_bases/*/rag_storage/
+*.graphml
+
+# 环境与密钥
+.env
+.env.*
+secrets/
+
+# IDE / 系统
+.vscode/
+.idea/
+.git/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 文档与测试（按需保留）
+docs/
+*.md
+!README.md

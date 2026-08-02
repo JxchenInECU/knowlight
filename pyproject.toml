@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowlight"
+version = "0.1.0"
+description = "领域可插拔的 GraphRAG 知识库系统"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # torch 强制 CPU 版（本工程不用 GPU）。
+    # +cpu wheel 只在 PyTorch CPU index 有，安装时需 --extra-index-url https://download.pytorch.org/whl/cpu
+    # （requirements.txt 顶部已配；pip install -e . 时也要带这个参数）
+    "torch==2.12.0+cpu",
+    "lightrag-hku==1.4.16",
+    "openai==2.38.0",
+    "sentence-transformers==5.5.1",
+    "PyMuPDF==1.27.2.3",
+    "asyncpg==0.31.0",
+    "rich==15.0.0",
+    "networkx==3.6.1",
+    "numpy==2.4.4",
+    "uvicorn==0.34.3",
+    "fastapi==0.115.13",
+    "python-dotenv==1.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "fastmcp>=2.0",
+]
+mcp = ["fastmcp>=2.0"]
+
+# 统一 CLI 入口
+[project.scripts]
+knowlight = "knowlight.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["knowlight*"]
+
+[tool.setuptools.package-data]
+knowlight = ["py.typed"]

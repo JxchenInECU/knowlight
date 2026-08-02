@@ -1,0 +1,63 @@
+{
+  "_说明": "AUTOSAR R25-11 (CP + FO) 知识库",
+
+  "profile": "autosar",
+  "workspace": "autosar_r25_11",
+  "version": "R25-11",
+  "doc_dir_env": "AUTOSAR_DOC_DIR",
+
+  "models": {
+    "extraction": {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.1,
+      "max_tokens": 6144
+    },
+    "answer_flash": {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.3,
+      "max_tokens": 24576,
+      "extra_kwargs": {
+        "reasoning_effort": "max"
+      }
+    },
+    "answer_pro": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.3,
+      "max_tokens": 24576,
+      "extra_kwargs": {
+        "reasoning_effort": "max",
+        "top_p": 1
+      }
+    },
+    "reflect": {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.1,
+      "max_tokens": 4096,
+      "extra_kwargs": {
+        "reasoning_effort": "high"
+      }
+    }
+  },
+
+  "retrieval": {
+    "top_k": 20,
+    "mode": "hybrid",
+    "rerank": false,
+    "cosine_threshold": 0.2,
+    "agentic": {
+      "enabled": false,
+      "max_rounds": 3,
+      "_说明": "enabled=true 启用多轮智能检索；反思用 models.reflect 档位（独立配置）"
+    }
+  },
+
+  "answer": {
+    "max_tokens": 4096,
+    "temperature": 0.3,
+    "system_prompt": "你是AUTOSAR专家。严格基于以下提供的文档内容回答用户问题。如果文档内容不足以回答，请明确说'根据现有规范无法确认'，不要编造。"
+  },
+
+  "model_selection": {
+    "default": "flash"
+  }
+}

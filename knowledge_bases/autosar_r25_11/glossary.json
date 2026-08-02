@@ -1,0 +1,849 @@
+{
+  "total_terms": 166,
+  "selected_count": 148,
+  "categories": {
+    "General": 55,
+    "Communication": 42,
+    "Safety": 16,
+    "I/O": 9,
+    "Security": 6,
+    "System": 6,
+    "Memory": 6,
+    "Diagnostics": 5,
+    "RTE": 2,
+    "category": 1
+  },
+  "glossary_block": "\n---参考术语表（来自 AUTOSAR FO Glossary R25-11）---\n以下术语应在遇到时被识别为AUTOSAR实体：\n\n- [Communication] Asynchronous Communication: Communication that does not block the sending software entity.\n- [Communication] Can: Controller Area Network driver module.\n- [Communication] CanIf: CAN Interface module for abstracting CAN hardware.\n- [Communication] CanSm: CAN State Manager for network state handling.\n- [Communication] CanTp: CAN Transport Protocol module for segmentation/reassembly.\n- [Communication] CanTrcv: CAN Transceiver driver.\n- [Communication] Causality of Transmission: The transmit order of PDUs with the same identifier from a source.\n- [Communication] Client-Server Communication: A communication pattern where clients request services from a server via a specific protocol.\n- [Communication] Com: Communication module for signal-based I-PDU handling.\n- [Communication] ComM: Communication Manager for network communication control.\n- [Communication] ComStackTypes: Data types for communication stack configuration.\n- [Communication] Communication Attribute: Attributes defining behavioral and implementation aspects of AUTOSAR communication patterns.\n- [Communication] Confirmation: A service primitive informing a service user about the result of a preceding request.\n- [Communication] Destination Network: The target network in a communication path.\n- [Communication] Dynamic PDU: A Protocol Data Unit with a dynamically assigned identifier at run time.\n- [Communication] E2E: End-to-End communication protection for safety.\n- [Communication] E2E Profile: A functional and complete description of a specific communication stack in terms of data structures, Services, behavioral state-machines, Error handling, configurable by runtime parameters.\n- [Communication] Eth: Ethernet driver module.\n- [Communication] EthIf: Ethernet Interface module.\n- [Communication] Ethernet Switch Port Groups: Ethernet switch Ports of an Ethernet switch which are grouped.\n- [Communication] Event Message (SOME/IP): A message sent by an ECU implementing a Service Instance to an ECU using this service instance (Publish/Subscribe).\n- [Communication] Fr: FlexRay driver module.\n- [Communication] FrIf: FlexRay Interface module.\n- [Communication] FrTp: FlexRay Transport Protocol module.\n- [Communication] Initiator: The entity that starts a communication or process.\n- [Communication] IpduM: I-PDU Multiplexer for signal grouping.\n- [Communication] LargeDataCOM: Large Data Communication module for bulk data transfer.\n- [Communication] Lin: LIN driver module.\n- [Communication] LinIf: LIN Interface module.\n- [Communication] Network: A system of interconnected nodes for data transmission.\n- [Communication] Nm: Network Manager for bus sleep/wakeup.\n- [Communication] PduR: PDU Router for routing between modules.\n- [Communication] Protocol Data Unit (PDU): A unit of data transmitted in a network with a specific identifier.\n- [Communication] SD: Service Discovery for SOME/IP.\n- [Communication] SOME/IP: Scalable service-Oriented MiddlewarE over IP.\n- [Communication] Service: A function provided by a server in client-server communication.\n- [Communication] SoAd: Socket Adapter for TCP/IP socket abstraction.\n- [Communication] Source Network: The originating network in a communication path.\n- [Communication] Synchronous Communication: Communication where the client waits for a response from the server.\n- [Communication] TcpIp: TCP/IP stack module.\n- [Communication] Temporal Order: The sequence of events in time, especially for PDUs with the same identifier.\n- [Communication] Transmission: The act of sending data over a network.\n- [Diagnostics] Dcm: Diagnostic Communication Manager for UDS handling.\n- [Diagnostics] Dem: Diagnostic Event Manager for event storage and management.\n- [Diagnostics] Dlt: Diagnostic Log and Trace module.\n- [Diagnostics] J1939Dcm: J1939 Diagnostic Communication Manager.\n- [Diagnostics] J1939Rm: J1939 Request Manager.\n- [General] AUTOSAR Adaptive Platform: Adaptive computing platform standardized by AUTOSAR.\n- [General] AUTOSAR Blueprint: Blueprint for an AUTOSAR element with mandatory attributes.\n- [General] AUTOSAR Interface: Interface definition for VFB communication (distinct from Port Interface).\n- [General] AUTOSAR Meta-model: UML2.0 model defining language for describing AUTOSAR systems.\n- [General] AUTOSAR Processor Tool: Tool creating non-AUTOSAR files from AUTOSAR information.\n- [General] AUTOSAR Runtime for Adaptive Applications: A set of standard application interfaces provided by Functional Clusters for Adaptive Platform.\n- [General] AUTOSAR Software: Application Software or Basic/Platform Software developed according to the AUTOSAR Standard.\n- [General] AUTOSAR Tool: A software tool supporting one or more tasks defined in the AUTOSAR methodology.\n- [General] Adaptive Platform Foundation: Part of Adaptive Platform providing standardized platform functionality via APIs (OS, Execution Manager, Communication Management, Persistency).\n- [General] Application Software Component: Software Component realizing application-level functionality, communicating only through RTE.\n- [General] Asserted Property: Property or quality guaranteed by a design entity (e.g., SW component).\n- [General] Automotive API: Interface for data-centric communication with the vehicle.\n- [General] Availability: The ability of a system to provide intended functionality, possibly in degraded mode.\n- [General] BSW: Basic Software.\n- [General] Basic Software Module: A collection of software files defining a basic software functionality on an ECU.\n- [General] Bypassing: Replacing original functionality with new functionality for rapid prototyping or testing.\n- [General] C/S Interface: Client/Server interface for operation-oriented communication.\n- [General] CDD: Complex Device Driver, for custom hardware.\n- [General] Calibration: Adjustment of parameters to optimize system performance.\n- [General] Callback: A function registered by a module to be called by another module for event notification.\n- [General] Category 1: A classification for interrupt service routines or other system elements.\n- [General] Client-Server Interface: An interface for request-response communication.\n- [General] Code Generator: A tool that consumes XML for a BSW module and generates configuration code and data.\n- [General] Compositionality: Property where a component's behavior is independent of overall system load and configuration.\n- [General] Configuration: The arrangement of hardware and software elements in a system, typically before runtime.\n- [General] Core: A processing unit in a multi-core system.\n- [General] DEM: Diagnostic Event Manager.\n- [General] DLT: Diagnostic Log and Trace.\n- [General] Data: A reinterpretable representation of information for communication, interpretation, or processing.\n- [General] Data Variant Coding: Adaptation of SW by setting characteristic data according to external requirements.\n- [General] Dependability: Trustworthiness of a computer system such that reliance can be placed on its service.\n- [General] Diagnostic Event Manager (DEM): A module managing diagnostic events.\n- [General] Diagnostic Log and Trace (DLT): A module for logging and tracing diagnostic data.\n- [General] ECU: Electronic Control Unit, the embedded system.\n- [General] ECU Abstraction: The layer abstracting ECU-specific hardware.\n- [General] ECU Abstraction Layer: The layer above the Microcontroller Abstraction Layer that abstracts from the ECU schematic, offering an API for access to peripherals and devices regardless of their location.\n- [General] ECU Configuration Description: May contain the whole ECU Configuration information or only parts relevant for a specific Configuration step (e.g., Pre-Compile Time Configuration).\n- [General] ECU HW: A container term for any combination of AP Machines and CP ECUs.\n- [General] Electronic Control Unit (ECU): Embedded computer System consisting of at least one CPU and corresponding peripherals placed in one housing.\n- [General] Executable: Part of an application which consists of either a file containing executable code with a defined entry point.\n- [General] Execution Order Constraint: Defines the execution order between instances of Executable Entities within the same LET interval.\n- [General] Execution Time: The time during which the CPU is executing its instructions.\n- [General] Exit Point: A point in a Software Component where an execution entity of the SW-C ends.\n- [General] Feature: A notable characteristic of a system, applicable to AUTOSAR entities like ECUs, tools, or the standard itself.\n- [General] MCAL: Microcontroller Abstraction Layer.\n- [General] Microcontroller Abstraction Layer (MCAL): The lowest software layer abstracting microcontroller hardware.\n- [General] OS-Application: A group of OS objects with common properties.\n- [General] Partition: Memory/execution partition for isolation.\n- [General] PortInterface: Interface characterizing a specific port of a component.\n- [General] S/R Interface: Sender/Receiver interface for data-oriented communication.\n- [General] SW-C: Software Component (application or complex driver).\n- [General] Sender-Receiver Interface: An interface for unidirectional data exchange.\n- [General] Service Layer: The layer providing system services like diagnostics and memory.\n- [General] Software Component (SW-C): A modular software unit in AUTOSAR.\n- [General] Trusted Application: Application running in a trusted execution environment.\n- [I/O] Adc: Analog-to-Digital Converter Driver.\n- [I/O] Dio: Digital Input/Output driver for GPIO control.\n- [I/O] Gpt: General Purpose Timer driver.\n- [I/O] Mcu: Microcontroller Unit driver for clock/reset control.\n- [I/O] Ocu: Output Compare Unit driver.\n- [I/O] Port: Port driver for pin configuration.\n- [I/O] Pwm: Pulse Width Modulation driver.\n- [I/O] Spi: Serial Peripheral Interface driver.\n- [I/O] Wdg: Watchdog driver.\n- [Memory] Fee: Flash EEPROM Emulation module.\n- [Memory] Fls: Flash driver module.\n- [Memory] Fota: Firmware Over-The-Air update module.\n- [Memory] MemIf: Memory Abstraction Interface module.\n- [Memory] NvM: Non-Volatile Memory Manager.\n- [Memory] RamTst: RAM Test module.\n- [RTE] RTE: Runtime Environment for SW-C communication.\n- [RTE] VFB: Virtual Function Bus for component interaction.\n- [Safety] ASIL Decomposition: Decomposition of ASIL requirements per ISO-26262.\n- [Safety] Audit: Systematic examination per ISO-26262.\n- [Safety] Automotive Safety Integrity Levels (ASIL): Risk classification scheme per ISO-26262.\n- [Safety] Cascading Failure: A failure that propagates through a system, as defined in ISO-26262.\n- [Safety] Dependent Failure: A failure as defined in ISO-26262, ID 1.22.\n- [Safety] Diagnostic Coverage: A metric as defined in ISO-26262, ID 1.25.\n- [Safety] Diversity: A concept as defined in ISO-26262, ID 1.28.\n- [Safety] Error: See ISO-26262, ID 1.36.\n- [Safety] Error Detection Rate: Ratio between detected lost/faulty words/symbols/blocks, divided by the total number of symbols/words/blocks sent.\n- [Safety] Fail-safe: Property of a system or Functional Unit that transits to a Safe State in case of a fault.\n- [Safety] Fail-silent: Property of a system in which no output is produced in the presence of a fault.\n- [Safety] Failure Rate: The expected number of failures per unit time, as defined in ISO-26262.\n- [Safety] Fault Detection: The action of monitoring errors and setting fault states to specific values.\n- [Safety] Fault Reaction: A specific action carried out in case of a failure of a Software Component (SW-C).\n- [Safety] HbExtensions: Heartbeat extensions for watchdog monitoring.\n- [Safety] WdgM: Watchdog Manager for supervision.\n- [Security] Access Control Policy: Policies bound to service interface targets expressing necessary Identity Information for access.\n- [Security] Authenticity: Property that data originated from its purported source.\n- [Security] CryIf: Crypto Interface module for cryptographic services abstraction.\n- [Security] Crypto: Cryptographic driver module.\n- [Security] Csm: Crypto Service Manager for cryptographic key management.\n- [Security] IdsM: Intrusion Detection System Manager.\n- [System] BswM: Basic Software Mode Manager for mode management.\n- [System] Crc: Cyclic Redundancy Check calculation module.\n- [System] Det: Default Error Tracer for error reporting.\n- [System] EcuM: ECU State Manager for startup/shutdown.\n- [System] SchM: Schedule Manager for BSW scheduling.\n- [System] StbM: Synchronized Time Base Manager.\n- [category] term_name: short_def\n",
+  "all_terms": {
+    "term_name": {
+      "term": "term_name",
+      "category": "category",
+      "definition": "short_def"
+    },
+    "Access Control Policy": {
+      "term": "Access Control Policy",
+      "category": "Security",
+      "definition": "Policies bound to service interface targets expressing necessary Identity Information for access."
+    },
+    "Adaptive Platform Foundation": {
+      "term": "Adaptive Platform Foundation",
+      "category": "General",
+      "definition": "Part of Adaptive Platform providing standardized platform functionality via APIs (OS, Execution Manager, Communication Management, Persistency)."
+    },
+    "Application Software Component": {
+      "term": "Application Software Component",
+      "category": "General",
+      "definition": "Software Component realizing application-level functionality, communicating only through RTE."
+    },
+    "ASIL Decomposition": {
+      "term": "ASIL Decomposition",
+      "category": "Safety",
+      "definition": "Decomposition of ASIL requirements per ISO-26262."
+    },
+    "Asserted Property": {
+      "term": "Asserted Property",
+      "category": "General",
+      "definition": "Property or quality guaranteed by a design entity (e.g., SW component)."
+    },
+    "Asynchronous Communication": {
+      "term": "Asynchronous Communication",
+      "category": "Communication",
+      "definition": "Communication that does not block the sending software entity."
+    },
+    "Audit": {
+      "term": "Audit",
+      "category": "Safety",
+      "definition": "Systematic examination per ISO-26262."
+    },
+    "Authenticity": {
+      "term": "Authenticity",
+      "category": "Security",
+      "definition": "Property that data originated from its purported source."
+    },
+    "Automotive API": {
+      "term": "Automotive API",
+      "category": "General",
+      "definition": "Interface for data-centric communication with the vehicle."
+    },
+    "Automotive Safety Integrity Levels (ASIL)": {
+      "term": "Automotive Safety Integrity Levels (ASIL)",
+      "category": "Safety",
+      "definition": "Risk classification scheme per ISO-26262."
+    },
+    "AUTOSAR Adaptive Platform": {
+      "term": "AUTOSAR Adaptive Platform",
+      "category": "General",
+      "definition": "Adaptive computing platform standardized by AUTOSAR."
+    },
+    "AUTOSAR Blueprint": {
+      "term": "AUTOSAR Blueprint",
+      "category": "General",
+      "definition": "Blueprint for an AUTOSAR element with mandatory attributes."
+    },
+    "AUTOSAR Interface": {
+      "term": "AUTOSAR Interface",
+      "category": "General",
+      "definition": "Interface definition for VFB communication (distinct from Port Interface)."
+    },
+    "AUTOSAR Meta-model": {
+      "term": "AUTOSAR Meta-model",
+      "category": "General",
+      "definition": "UML2.0 model defining language for describing AUTOSAR systems."
+    },
+    "AUTOSAR Processor Tool": {
+      "term": "AUTOSAR Processor Tool",
+      "category": "General",
+      "definition": "Tool creating non-AUTOSAR files from AUTOSAR information."
+    },
+    "BswM": {
+      "term": "BswM",
+      "category": "System",
+      "definition": "Basic Software Mode Manager for mode management."
+    },
+    "Can": {
+      "term": "Can",
+      "category": "Communication",
+      "definition": "Controller Area Network driver module."
+    },
+    "CanIf": {
+      "term": "CanIf",
+      "category": "Communication",
+      "definition": "CAN Interface module for abstracting CAN hardware."
+    },
+    "CanSm": {
+      "term": "CanSm",
+      "category": "Communication",
+      "definition": "CAN State Manager for network state handling."
+    },
+    "CanTp": {
+      "term": "CanTp",
+      "category": "Communication",
+      "definition": "CAN Transport Protocol module for segmentation/reassembly."
+    },
+    "CanTrcv": {
+      "term": "CanTrcv",
+      "category": "Communication",
+      "definition": "CAN Transceiver driver."
+    },
+    "Com": {
+      "term": "Com",
+      "category": "Communication",
+      "definition": "Communication module for signal-based I-PDU handling."
+    },
+    "ComM": {
+      "term": "ComM",
+      "category": "Communication",
+      "definition": "Communication Manager for network communication control."
+    },
+    "ComStackTypes": {
+      "term": "ComStackTypes",
+      "category": "Communication",
+      "definition": "Data types for communication stack configuration."
+    },
+    "Crc": {
+      "term": "Crc",
+      "category": "System",
+      "definition": "Cyclic Redundancy Check calculation module."
+    },
+    "CryIf": {
+      "term": "CryIf",
+      "category": "Security",
+      "definition": "Crypto Interface module for cryptographic services abstraction."
+    },
+    "Crypto": {
+      "term": "Crypto",
+      "category": "Security",
+      "definition": "Cryptographic driver module."
+    },
+    "Csm": {
+      "term": "Csm",
+      "category": "Security",
+      "definition": "Crypto Service Manager for cryptographic key management."
+    },
+    "Dcm": {
+      "term": "Dcm",
+      "category": "Diagnostics",
+      "definition": "Diagnostic Communication Manager for UDS handling."
+    },
+    "Dem": {
+      "term": "Dem",
+      "category": "Diagnostics",
+      "definition": "Diagnostic Event Manager for event storage and management."
+    },
+    "Det": {
+      "term": "Det",
+      "category": "System",
+      "definition": "Default Error Tracer for error reporting."
+    },
+    "Dio": {
+      "term": "Dio",
+      "category": "I/O",
+      "definition": "Digital Input/Output driver for GPIO control."
+    },
+    "Dlt": {
+      "term": "Dlt",
+      "category": "Diagnostics",
+      "definition": "Diagnostic Log and Trace module."
+    },
+    "DoIp": {
+      "term": "DoIp",
+      "category": "Communication",
+      "definition": "Diagnostics over IP protocol module."
+    },
+    "E2E": {
+      "term": "E2E",
+      "category": "Communication",
+      "definition": "End-to-End communication protection for safety."
+    },
+    "Ea": {
+      "term": "Ea",
+      "category": "Memory",
+      "definition": "EEPROM Abstraction module."
+    },
+    "EcuM": {
+      "term": "EcuM",
+      "category": "System",
+      "definition": "ECU State Manager for startup/shutdown."
+    },
+    "Eth": {
+      "term": "Eth",
+      "category": "Communication",
+      "definition": "Ethernet driver module."
+    },
+    "EthIf": {
+      "term": "EthIf",
+      "category": "Communication",
+      "definition": "Ethernet Interface module."
+    },
+    "EthTrcv": {
+      "term": "EthTrcv",
+      "category": "Communication",
+      "definition": "Ethernet Transceiver driver."
+    },
+    "Fee": {
+      "term": "Fee",
+      "category": "Memory",
+      "definition": "Flash EEPROM Emulation module."
+    },
+    "Fim": {
+      "term": "Fim",
+      "category": "Diagnostics",
+      "definition": "Function Inhibition Manager for diagnostic function control."
+    },
+    "Fls": {
+      "term": "Fls",
+      "category": "Memory",
+      "definition": "Flash driver module."
+    },
+    "Fota": {
+      "term": "Fota",
+      "category": "Memory",
+      "definition": "Firmware Over-The-Air update module."
+    },
+    "Fr": {
+      "term": "Fr",
+      "category": "Communication",
+      "definition": "FlexRay driver module."
+    },
+    "FrIf": {
+      "term": "FrIf",
+      "category": "Communication",
+      "definition": "FlexRay Interface module."
+    },
+    "FrTp": {
+      "term": "FrTp",
+      "category": "Communication",
+      "definition": "FlexRay Transport Protocol module."
+    },
+    "Gpt": {
+      "term": "Gpt",
+      "category": "I/O",
+      "definition": "General Purpose Timer driver."
+    },
+    "HbExtensions": {
+      "term": "HbExtensions",
+      "category": "Safety",
+      "definition": "Heartbeat extensions for watchdog monitoring."
+    },
+    "Icu": {
+      "term": "Icu",
+      "category": "I/O",
+      "definition": "Input Capture Unit driver."
+    },
+    "IdsM": {
+      "term": "IdsM",
+      "category": "Security",
+      "definition": "Intrusion Detection System Manager."
+    },
+    "IpduM": {
+      "term": "IpduM",
+      "category": "Communication",
+      "definition": "I-PDU Multiplexer for signal grouping."
+    },
+    "J1939Dcm": {
+      "term": "J1939Dcm",
+      "category": "Diagnostics",
+      "definition": "J1939 Diagnostic Communication Manager."
+    },
+    "J1939Rm": {
+      "term": "J1939Rm",
+      "category": "Diagnostics",
+      "definition": "J1939 Request Manager."
+    },
+    "LargeDataCOM": {
+      "term": "LargeDataCOM",
+      "category": "Communication",
+      "definition": "Large Data Communication module for bulk data transfer."
+    },
+    "Lin": {
+      "term": "Lin",
+      "category": "Communication",
+      "definition": "LIN driver module."
+    },
+    "LinIf": {
+      "term": "LinIf",
+      "category": "Communication",
+      "definition": "LIN Interface module."
+    },
+    "LinTp": {
+      "term": "LinTp",
+      "category": "Communication",
+      "definition": "LIN Transport Protocol module."
+    },
+    "Mcu": {
+      "term": "Mcu",
+      "category": "I/O",
+      "definition": "Microcontroller Unit driver for clock/reset control."
+    },
+    "MemIf": {
+      "term": "MemIf",
+      "category": "Memory",
+      "definition": "Memory Abstraction Interface module."
+    },
+    "Nm": {
+      "term": "Nm",
+      "category": "Communication",
+      "definition": "Network Manager for bus sleep/wakeup."
+    },
+    "NvM": {
+      "term": "NvM",
+      "category": "Memory",
+      "definition": "Non-Volatile Memory Manager."
+    },
+    "Ocu": {
+      "term": "Ocu",
+      "category": "I/O",
+      "definition": "Output Compare Unit driver."
+    },
+    "Os": {
+      "term": "Os",
+      "category": "System",
+      "definition": "Operating System (OSEK/VDOS-based)."
+    },
+    "Partition": {
+      "term": "Partition",
+      "category": "General",
+      "definition": "Memory/execution partition for isolation."
+    },
+    "PduR": {
+      "term": "PduR",
+      "category": "Communication",
+      "definition": "PDU Router for routing between modules."
+    },
+    "Port": {
+      "term": "Port",
+      "category": "I/O",
+      "definition": "Port driver for pin configuration."
+    },
+    "PortInterface": {
+      "term": "PortInterface",
+      "category": "General",
+      "definition": "Interface characterizing a specific port of a component."
+    },
+    "Pwm": {
+      "term": "Pwm",
+      "category": "I/O",
+      "definition": "Pulse Width Modulation driver."
+    },
+    "RamTst": {
+      "term": "RamTst",
+      "category": "Memory",
+      "definition": "RAM Test module."
+    },
+    "RTE": {
+      "term": "RTE",
+      "category": "RTE",
+      "definition": "Runtime Environment for SW-C communication."
+    },
+    "Runnable": {
+      "term": "Runnable",
+      "category": "General",
+      "definition": "Executable entity within a SW-C."
+    },
+    "S/R Interface": {
+      "term": "S/R Interface",
+      "category": "General",
+      "definition": "Sender/Receiver interface for data-oriented communication."
+    },
+    "C/S Interface": {
+      "term": "C/S Interface",
+      "category": "General",
+      "definition": "Client/Server interface for operation-oriented communication."
+    },
+    "SafeTpack": {
+      "term": "SafeTpack",
+      "category": "Safety",
+      "definition": "Safety package for end-to-end protection."
+    },
+    "SchM": {
+      "term": "SchM",
+      "category": "System",
+      "definition": "Schedule Manager for BSW scheduling."
+    },
+    "SD": {
+      "term": "SD",
+      "category": "Communication",
+      "definition": "Service Discovery for SOME/IP."
+    },
+    "SecOC": {
+      "term": "SecOC",
+      "category": "Security",
+      "definition": "Secure On-Board Communication for message authentication."
+    },
+    "SOME/IP": {
+      "term": "SOME/IP",
+      "category": "Communication",
+      "definition": "Scalable service-Oriented MiddlewarE over IP."
+    },
+    "SoAd": {
+      "term": "SoAd",
+      "category": "Communication",
+      "definition": "Socket Adapter for TCP/IP socket abstraction."
+    },
+    "Spi": {
+      "term": "Spi",
+      "category": "I/O",
+      "definition": "Serial Peripheral Interface driver."
+    },
+    "StbM": {
+      "term": "StbM",
+      "category": "System",
+      "definition": "Synchronized Time Base Manager."
+    },
+    "SW-C": {
+      "term": "SW-C",
+      "category": "General",
+      "definition": "Software Component (application or complex driver)."
+    },
+    "TcpIp": {
+      "term": "TcpIp",
+      "category": "Communication",
+      "definition": "TCP/IP stack module."
+    },
+    "Trusted Application": {
+      "term": "Trusted Application",
+      "category": "General",
+      "definition": "Application running in a trusted execution environment."
+    },
+    "VFB": {
+      "term": "VFB",
+      "category": "RTE",
+      "definition": "Virtual Function Bus for component interaction."
+    },
+    "Wdg": {
+      "term": "Wdg",
+      "category": "I/O",
+      "definition": "Watchdog driver."
+    },
+    "WdgM": {
+      "term": "WdgM",
+      "category": "Safety",
+      "definition": "Watchdog Manager for supervision."
+    },
+    "XCP": {
+      "term": "XCP",
+      "category": "General",
+      "definition": "Universal Measurement and Calibration Protocol."
+    },
+    "AUTOSAR Runtime for Adaptive Applications": {
+      "term": "AUTOSAR Runtime for Adaptive Applications",
+      "category": "General",
+      "definition": "A set of standard application interfaces provided by Functional Clusters for Adaptive Platform."
+    },
+    "AUTOSAR Software": {
+      "term": "AUTOSAR Software",
+      "category": "General",
+      "definition": "Application Software or Basic/Platform Software developed according to the AUTOSAR Standard."
+    },
+    "AUTOSAR Tool": {
+      "term": "AUTOSAR Tool",
+      "category": "General",
+      "definition": "A software tool supporting one or more tasks defined in the AUTOSAR methodology."
+    },
+    "AUTOSAR XML Schema": {
+      "term": "AUTOSAR XML Schema",
+      "category": "General",
+      "definition": "An XML language definition for exchanging AUTOSAR model descriptions."
+    },
+    "Availability": {
+      "term": "Availability",
+      "category": "General",
+      "definition": "The ability of a system to provide intended functionality, possibly in degraded mode."
+    },
+    "Basic Software Module": {
+      "term": "Basic Software Module",
+      "category": "General",
+      "definition": "A collection of software files defining a basic software functionality on an ECU."
+    },
+    "Bulk Data": {
+      "term": "Bulk Data",
+      "category": "General",
+      "definition": "Data of a critical size requiring special handling mechanisms beyond direct memory access."
+    },
+    "Bypassing": {
+      "term": "Bypassing",
+      "category": "General",
+      "definition": "Replacing original functionality with new functionality for rapid prototyping or testing."
+    },
+    "Calibration": {
+      "term": "Calibration",
+      "category": "General",
+      "definition": "Adjustment of parameters to optimize system performance."
+    },
+    "Callback": {
+      "term": "Callback",
+      "category": "General",
+      "definition": "A function registered by a module to be called by another module for event notification."
+    },
+    "Cascaded Switch": {
+      "term": "Cascaded Switch",
+      "category": "Communication",
+      "definition": "An Ethernet switch composed of a Master Switch and Slave Switch connected by Uplink Ports."
+    },
+    "Cascading Failure": {
+      "term": "Cascading Failure",
+      "category": "Safety",
+      "definition": "A failure that propagates through a system, as defined in ISO-26262."
+    },
+    "Category 1": {
+      "term": "Category 1",
+      "category": "General",
+      "definition": "A classification for interrupt service routines or other system elements."
+    },
+    "Causality of Transmission": {
+      "term": "Causality of Transmission",
+      "category": "Communication",
+      "definition": "The transmit order of PDUs with the same identifier from a source."
+    },
+    "Client-Server Communication": {
+      "term": "Client-Server Communication",
+      "category": "Communication",
+      "definition": "A communication pattern where clients request services from a server via a specific protocol."
+    },
+    "Code Generator": {
+      "term": "Code Generator",
+      "category": "General",
+      "definition": "A tool that consumes XML for a BSW module and generates configuration code and data."
+    },
+    "Communication Attribute": {
+      "term": "Communication Attribute",
+      "category": "Communication",
+      "definition": "Attributes defining behavioral and implementation aspects of AUTOSAR communication patterns."
+    },
+    "Compositionality": {
+      "term": "Compositionality",
+      "category": "General",
+      "definition": "Property where a component's behavior is independent of overall system load and configuration."
+    },
+    "Configuration": {
+      "term": "Configuration",
+      "category": "General",
+      "definition": "The arrangement of hardware and software elements in a system, typically before runtime."
+    },
+    "Confirmation": {
+      "term": "Confirmation",
+      "category": "Communication",
+      "definition": "A service primitive informing a service user about the result of a preceding request."
+    },
+    "Coordinate": {
+      "term": "Coordinate",
+      "category": "Communication",
+      "definition": "To control and harmonize events or operations to act in an organized way."
+    },
+    "Data": {
+      "term": "Data",
+      "category": "General",
+      "definition": "A reinterpretable representation of information for communication, interpretation, or processing."
+    },
+    "Data Variant Coding": {
+      "term": "Data Variant Coding",
+      "category": "General",
+      "definition": "Adaptation of SW by setting characteristic data according to external requirements."
+    },
+    "Dependability": {
+      "term": "Dependability",
+      "category": "General",
+      "definition": "Trustworthiness of a computer system such that reliance can be placed on its service."
+    },
+    "Dependent Failure": {
+      "term": "Dependent Failure",
+      "category": "Safety",
+      "definition": "A failure as defined in ISO-26262, ID 1.22."
+    },
+    "Diagnostic Coverage": {
+      "term": "Diagnostic Coverage",
+      "category": "Safety",
+      "definition": "A metric as defined in ISO-26262, ID 1.25."
+    },
+    "Diversity": {
+      "term": "Diversity",
+      "category": "Safety",
+      "definition": "A concept as defined in ISO-26262, ID 1.28."
+    },
+    "Dynamic PDU": {
+      "term": "Dynamic PDU",
+      "category": "Communication",
+      "definition": "A Protocol Data Unit with a dynamically assigned identifier at run time."
+    },
+    "Protocol Data Unit (PDU)": {
+      "term": "Protocol Data Unit (PDU)",
+      "category": "Communication",
+      "definition": "A unit of data transmitted in a network with a specific identifier."
+    },
+    "Network": {
+      "term": "Network",
+      "category": "Communication",
+      "definition": "A system of interconnected nodes for data transmission."
+    },
+    "Initiator": {
+      "term": "Initiator",
+      "category": "Communication",
+      "definition": "The entity that starts a communication or process."
+    },
+    "Transmission": {
+      "term": "Transmission",
+      "category": "Communication",
+      "definition": "The act of sending data over a network."
+    },
+    "Temporal Order": {
+      "term": "Temporal Order",
+      "category": "Communication",
+      "definition": "The sequence of events in time, especially for PDUs with the same identifier."
+    },
+    "Source Network": {
+      "term": "Source Network",
+      "category": "Communication",
+      "definition": "The originating network in a communication path."
+    },
+    "Destination Network": {
+      "term": "Destination Network",
+      "category": "Communication",
+      "definition": "The target network in a communication path."
+    },
+    "Service": {
+      "term": "Service",
+      "category": "Communication",
+      "definition": "A function provided by a server in client-server communication."
+    },
+    "Synchronous Communication": {
+      "term": "Synchronous Communication",
+      "category": "Communication",
+      "definition": "Communication where the client waits for a response from the server."
+    },
+    "Software Component (SW-C)": {
+      "term": "Software Component (SW-C)",
+      "category": "General",
+      "definition": "A modular software unit in AUTOSAR."
+    },
+    "Sender-Receiver Interface": {
+      "term": "Sender-Receiver Interface",
+      "category": "General",
+      "definition": "An interface for unidirectional data exchange."
+    },
+    "Client-Server Interface": {
+      "term": "Client-Server Interface",
+      "category": "General",
+      "definition": "An interface for request-response communication."
+    },
+    "OS-Application": {
+      "term": "OS-Application",
+      "category": "General",
+      "definition": "A group of OS objects with common properties."
+    },
+    "Core": {
+      "term": "Core",
+      "category": "General",
+      "definition": "A processing unit in a multi-core system."
+    },
+    "Basic Software (BSW)": {
+      "term": "Basic Software (BSW)",
+      "category": "General",
+      "definition": "The standardized software layer providing infrastructure services."
+    },
+    "Microcontroller Abstraction Layer (MCAL)": {
+      "term": "Microcontroller Abstraction Layer (MCAL)",
+      "category": "General",
+      "definition": "The lowest software layer abstracting microcontroller hardware."
+    },
+    "ECU Abstraction": {
+      "term": "ECU Abstraction",
+      "category": "General",
+      "definition": "The layer abstracting ECU-specific hardware."
+    },
+    "Service Layer": {
+      "term": "Service Layer",
+      "category": "General",
+      "definition": "The layer providing system services like diagnostics and memory."
+    },
+    "Diagnostic Event Manager (DEM)": {
+      "term": "Diagnostic Event Manager (DEM)",
+      "category": "General",
+      "definition": "A module managing diagnostic events."
+    },
+    "Diagnostic Log and Trace (DLT)": {
+      "term": "Diagnostic Log and Trace (DLT)",
+      "category": "General",
+      "definition": "A module for logging and tracing diagnostic data."
+    },
+    "Adc": {
+      "term": "Adc",
+      "category": "I/O",
+      "definition": "Analog-to-Digital Converter Driver."
+    },
+    "CDD": {
+      "term": "CDD",
+      "category": "General",
+      "definition": "Complex Device Driver, for custom hardware."
+    },
+    "ECU": {
+      "term": "ECU",
+      "category": "General",
+      "definition": "Electronic Control Unit, the embedded system."
+    },
+    "BSW": {
+      "term": "BSW",
+      "category": "General",
+      "definition": "Basic Software."
+    },
+    "MCAL": {
+      "term": "MCAL",
+      "category": "General",
+      "definition": "Microcontroller Abstraction Layer."
+    },
+    "DEM": {
+      "term": "DEM",
+      "category": "General",
+      "definition": "Diagnostic Event Manager."
+    },
+    "DLT": {
+      "term": "DLT",
+      "category": "General",
+      "definition": "Diagnostic Log and Trace."
+    },
+    "E2E Profile": {
+      "term": "E2E Profile",
+      "category": "Communication",
+      "definition": "A functional and complete description of a specific communication stack in terms of data structures, Services, behavioral state-machines, Error handling, configurable by runtime parameters."
+    },
+    "ECU Abstraction Layer": {
+      "term": "ECU Abstraction Layer",
+      "category": "General",
+      "definition": "The layer above the Microcontroller Abstraction Layer that abstracts from the ECU schematic, offering an API for access to peripherals and devices regardless of their location."
+    },
+    "ECU Configuration Description": {
+      "term": "ECU Configuration Description",
+      "category": "General",
+      "definition": "May contain the whole ECU Configuration information or only parts relevant for a specific Configuration step (e.g., Pre-Compile Time Configuration)."
+    },
+    "ECU HW": {
+      "term": "ECU HW",
+      "category": "General",
+      "definition": "A container term for any combination of AP Machines and CP ECUs."
+    },
+    "Electronic Control Unit (ECU)": {
+      "term": "Electronic Control Unit (ECU)",
+      "category": "General",
+      "definition": "Embedded computer System consisting of at least one CPU and corresponding peripherals placed in one housing."
+    },
+    "Empty Function": {
+      "term": "Empty Function",
+      "category": "General",
+      "definition": "Any C function defined by an AUTOSAR specification which does not implement or alter behavior required to accomplish the assigned task."
+    },
+    "Error": {
+      "term": "Error",
+      "category": "Safety",
+      "definition": "See ISO-26262, ID 1.36."
+    },
+    "Error Detection Rate": {
+      "term": "Error Detection Rate",
+      "category": "Safety",
+      "definition": "Ratio between detected lost/faulty words/symbols/blocks, divided by the total number of symbols/words/blocks sent."
+    },
+    "Ethernet Switch Port Groups": {
+      "term": "Ethernet Switch Port Groups",
+      "category": "Communication",
+      "definition": "Ethernet switch Ports of an Ethernet switch which are grouped."
+    },
+    "Event Message (SOME/IP)": {
+      "term": "Event Message (SOME/IP)",
+      "category": "Communication",
+      "definition": "A message sent by an ECU implementing a Service Instance to an ECU using this service instance (Publish/Subscribe)."
+    },
+    "Executable": {
+      "term": "Executable",
+      "category": "General",
+      "definition": "Part of an application which consists of either a file containing executable code with a defined entry point."
+    },
+    "Execution Order Constraint": {
+      "term": "Execution Order Constraint",
+      "category": "General",
+      "definition": "Defines the execution order between instances of Executable Entities within the same LET interval."
+    },
+    "Execution Time": {
+      "term": "Execution Time",
+      "category": "General",
+      "definition": "The time during which the CPU is executing its instructions."
+    },
+    "Exit Point": {
+      "term": "Exit Point",
+      "category": "General",
+      "definition": "A point in a Software Component where an execution entity of the SW-C ends."
+    },
+    "Fail-safe": {
+      "term": "Fail-safe",
+      "category": "Safety",
+      "definition": "Property of a system or Functional Unit that transits to a Safe State in case of a fault."
+    },
+    "Fail-silent": {
+      "term": "Fail-silent",
+      "category": "Safety",
+      "definition": "Property of a system in which no output is produced in the presence of a fault."
+    },
+    "Failure Rate": {
+      "term": "Failure Rate",
+      "category": "Safety",
+      "definition": "The expected number of failures per unit time, as defined in ISO-26262."
+    },
+    "Fault": {
+      "term": "Fault",
+      "category": "Safety",
+      "definition": "An abnormal condition that may cause a failure, as defined in ISO-26262."
+    },
+    "Fault Detection": {
+      "term": "Fault Detection",
+      "category": "Safety",
+      "definition": "The action of monitoring errors and setting fault states to specific values."
+    },
+    "Fault Reaction": {
+      "term": "Fault Reaction",
+      "category": "Safety",
+      "definition": "A specific action carried out in case of a failure of a Software Component (SW-C)."
+    },
+    "Feature": {
+      "term": "Feature",
+      "category": "General",
+      "definition": "A notable characteristic of a system, applicable to AUTOSAR entities like ECUs, tools, or the standard itself."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# knowlight — Python 依赖
+# 安装: pip install -r requirements.txt
+#
+# torch 强制 CPU 版（本工程不使用 GPU）。
+# +cpu 是 PyTorch 官方 CPU wheel 的 local version tag，只有 PyTorch CPU index 有，
+# 默认 PyPI 上的同名版本是 CUDA 版（不带 +cpu）。所以必须配合 --extra-index-url 指向 CPU index，
+# pip 才能找到带 +cpu 的 wheel。Dockerfile 和本地安装都如此。
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.12.0+cpu
+lightrag-hku==1.4.16
+openai==2.38.0
+sentence-transformers==5.5.1
+PyMuPDF==1.27.2.3
+asyncpg==0.31.0
+rich==15.0.0
+networkx==3.6.1
+numpy==2.4.4
+uvicorn==0.34.3
+fastapi==0.115.13
+python-dotenv==1.1.0

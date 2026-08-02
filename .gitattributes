@@ -1,0 +1,33 @@
+# 统一换行符：仓库内统一存 LF，checkout 时按本机系统转换
+# Windows checkout 得 CRLF，Linux/Mac checkout 得 LF，避免跨平台 diff 噪音
+* text=auto eol=lf
+
+# 这些文件必须用 LF（bash 脚本用 CRLF 会执行失败）
+*.sh text eol=lf
+entrypoint.sh text eol=lf
+
+# Dockerfile / yml / toml 统一 LF
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+
+# Windows 批处理保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件：不做换行符转换（否则会损坏）
+*.dll binary
+*.so binary
+*.dylib binary
+*.bin binary
+*.onnx binary
+*.safetensors binary
+*.tar.gz binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.graphml binary
